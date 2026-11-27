@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "SocialMediaAdPerformance"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "149e914e-35d5-4bca-a4c4-0a8fc72a3fa9"
+  }
+}

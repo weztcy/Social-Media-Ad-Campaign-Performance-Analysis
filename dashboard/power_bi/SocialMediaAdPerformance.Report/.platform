@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "SocialMediaAdPerformance"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "82bdbe8f-39db-4fc2-8433-bc54a10a7b61"
+  }
+}
