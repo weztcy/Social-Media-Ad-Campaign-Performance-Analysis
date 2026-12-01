@@ -29,7 +29,7 @@ Despite committing a total budget of **2,535,923.78** budget units across 50 cam
 
 ## Dataset & Data Sources
 
-The analytical dataset originates from four relational CSV files and an identically structured SQLite database (`ad_campaign_db.sqlite`), verified for 100% schema and value parity via `script/01_profile_data.py`. Following quality assessment and deduplication, cleaned Star Schema tables (`*_clean.csv` and `dim_date.csv`) were produced for Python statistical analysis and Power BI modeling; note that `dataset/ad_events_clean.csv` (>50 MB) is excluded from Git tracking via `.gitignore` and is regenerated locally by running `script/02_clean_and_transform.py`.
+The analytical dataset originates from four relational CSV files and an identically structured SQLite database (`ad_campaign_db.sqlite`), verified for 100% schema and value parity via `scripts/01_profile_data.py`. Following quality assessment and deduplication, cleaned Star Schema tables (`*_clean.csv` and `dim_date.csv`) were produced for Python statistical analysis and Power BI modeling; note that `dataset/ad_events_clean.csv` (>50 MB) is excluded from Git tracking via `.gitignore` and is regenerated locally by running `scripts/02_clean_and_transform.py`.
 
 | Dataset | Source | Period | Rows | Columns | Format |
 | :--- | :--- | :--- | ---: | ---: | :--- |
@@ -102,7 +102,7 @@ Raw records were enriched into a clean Star Schema ready for both Python statist
 
 ## Statistical Analysis
 
-Formal hypothesis testing and campaign-level correlation analyses were executed in `script/03_eda_and_analysis.py` using `scipy.stats` across all 48 active campaigns (`Pearson` / `Spearman`) and 400,000 event records (`Chi-Square` independence tests and `Cramér's V`).
+Formal hypothesis testing and campaign-level correlation analyses were executed in `scripts/03_eda_and_analysis.py` using `scipy.stats` across all 48 active campaigns (`Pearson` / `Spearman`) and 400,000 event records (`Chi-Square` independence tests and `Cramér's V`).
 
 | Statistical Test | Variables / Pair | Statistic | $p$-value | Effect Size / Interpretation |
 | :--- | :--- | ---: | ---: | :--- |
@@ -116,7 +116,7 @@ Formal hypothesis testing and campaign-level correlation analyses were executed 
 | **Chi-Square Independence** | `targeting_full_match` vs `is_purchase` | $\chi^2 = 0.1591$ (df = 1) | $0.6900$ | Not statistically significant ($V = 0.0007$) |
 
 ```python
-# Excerpt from script/03_eda_and_analysis.py: Campaign correlation & Chi-Square independence
+# Excerpt from scripts/03_eda_and_analysis.py: Campaign correlation & Chi-Square independence
 r_p, p_p = stats.pearsonr(valid[xcol], valid[ycol])
 r_s, p_s = stats.spearmanr(valid[xcol], valid[ycol])
 
@@ -185,7 +185,7 @@ Designed on a `#0B1120` dark canvas with semantic accent colors, the layout plac
 - **Power BI Project Entry Point:** [SocialMediaAdPerformance.pbip](dashboard/power_bi/SocialMediaAdPerformance.pbip)
 - **Semantic Model Definition:** [model.bim](dashboard/power_bi/SocialMediaAdPerformance.SemanticModel/model.bim)
 - **Report Definition:** [report.json](dashboard/power_bi/SocialMediaAdPerformance.Report/definition/report.json)
-- **DAX & Power Query Reference:** [dax_and_powerquery_reference.md](script/dax_and_powerquery_reference.md)
+- **DAX & Power Query Reference:** [dax_and_powerquery_reference.md](scripts/dax_and_powerquery_reference.md)
 
 ## Data Visualizations
 
@@ -279,7 +279,7 @@ The conclusion reinforces the core governance principle—allocating budget base
 
 ![Slide 15 — Appendix: Supporting Data & Statistical Tests](screenshots/Slide%2015.webp)
 
-The closing appendix consolidates every campaign-level correlation coefficient ($n = 48$) and Chi-Square independence test result ($p$-values and Cramér's $V$) from `script/analysis_summary.json`. Highlight cards summarize the key statistical takeaways: non-significant budget-to-purchase correlation ($\rho = 0.041, p = 0.78$), significant country-level purchase variation ($p = 0.0074$), and non-significant full-match targeting lift ($p = 0.69$).
+The closing appendix consolidates every campaign-level correlation coefficient ($n = 48$) and Chi-Square independence test result ($p$-values and Cramér's $V$) from `scripts/analysis_summary.json`. Highlight cards summarize the key statistical takeaways: non-significant budget-to-purchase correlation ($\rho = 0.041, p = 0.78$), significant country-level purchase variation ($p = 0.0074$), and non-significant full-match targeting lift ($p = 0.69$).
 
 ## Key Findings & Insights
 
@@ -333,15 +333,15 @@ Follow the steps below to reproduce the profiling, cleaning, statistical analysi
    ```
 3. **Run data profiling and parity verification against the SQLite database:**
    ```bash
-   python script/01_profile_data.py
+   python scripts/01_profile_data.py
    ```
 4. **Generate cleaned Star Schema CSVs (including `dataset/ad_events_clean.csv`):**
    ```bash
-   python script/02_clean_and_transform.py
+   python scripts/02_clean_and_transform.py
    ```
-5. **Execute EDA, funnel metrics, correlations, and Chi-Square tests (`script/analysis_summary.json`):**
+5. **Execute EDA, funnel metrics, correlations, and Chi-Square tests (`scripts/analysis_summary.json`):**
    ```bash
-   python script/03_eda_and_analysis.py
+   python scripts/03_eda_and_analysis.py
    ```
 6. **Open the interactive Power BI report:** Launch Power BI Desktop and open `dashboard/power_bi/SocialMediaAdPerformance.pbip` (ensure step 4 has been executed first so `dataset/ad_events_clean.csv` is present locally, then click **Refresh**).
 
@@ -352,7 +352,7 @@ Contributions, analytical extensions, and documentation improvements are welcome
 1. Fork the repository.
 2. Create a feature or analysis branch (`git checkout -b feature/your-feature`).
 3. Implement your updates or additional analytical scripts.
-4. Validate script execution (`python script/01_profile_data.py`, `02_clean_and_transform.py`, `03_eda_and_analysis.py`) and ensure Power BI definitions remain consistent.
+4. Validate script execution (`python scripts/01_profile_data.py`, `02_clean_and_transform.py`, `03_eda_and_analysis.py`) and ensure Power BI definitions remain consistent.
 5. Commit and push your branch to your fork.
 6. Open a pull request with a clear summary of your changes and supporting verification results.
 
